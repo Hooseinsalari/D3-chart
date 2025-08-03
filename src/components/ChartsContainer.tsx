@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as d3 from "d3";
-import type { Chart } from "../types/charts.type";
+import type { Chart, DataPoint } from "../types/charts.type";
 
 type Props = {
   chartsData: Chart;
@@ -119,7 +119,9 @@ function ChartsContainer({ chartsData }: Props) {
           .x((d) => newXScale(d.x))
           .y((d) => (d.y !== null ? newYScale(d.y) : NaN));
 
-        chartGroup.selectAll("path").attr("d", (d: any) => newLine(d));
+        chartGroup
+          .selectAll<SVGPathElement, DataPoint[]>("path")
+          .attr("d", (d) => newLine(d));
         xAxisGroup.call(d3.axisBottom(newXScale).ticks(6));
         yAxisGroup.call(d3.axisLeft(newYScale).ticks(6));
       });
